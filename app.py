@@ -444,17 +444,24 @@ def send_otp_email(receiver_email, otp):
             }
         ],
         "subject": "ChurnGuard AI - Password Reset OTP",
-        "textContent": (
-            "Hello,\\n\\n"
-            "Your ChurnGuard AI password reset OTP is: "
-            f"{otp}\\n\\n"
-            "This OTP is valid for 5 minutes.\\n"
-            "Do not share this OTP with anyone.\\n\\n"
-            "If you did not request a password reset, "
-            "please ignore this email.\\n\\n"
-            "Regards,\\n"
-            "ChurnGuard AI Team"
-        )
+        "textContent": f"""
+Hello,
+
+Your ChurnGuard AI password reset OTP is:
+
+{otp}
+
+This OTP is valid for 5 minutes.
+
+Do not share this OTP with anyone.
+
+If you did not request a password reset,
+please ignore this email.
+
+Regards,
+ChurnGuard AI Team
+"""
+        
     }
 
     try:
