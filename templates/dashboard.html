@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | ChurnGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="dashboard-sidebar">
+
+        <a href="/" class="dashboard-logo">
+            ✦ ChurnGuard <span>AI</span>
+        </a>
+
+        <!-- MAIN MENU -->
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-navigation">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="sidebar-link active">
+
+                <span>▦</span> Dashboard
+
+            </a>
+
+            <a href="{{ url_for('predict') }}"
+               class="sidebar-link">
+
+                <span>✧</span> Churn Prediction
+
+            </a>
+
+            <a href="#analytics"
+               class="sidebar-link">
+
+                <span>▥</span> Analytics
+
+            </a>
+
+            <a href="#history"
+               class="sidebar-link">
+
+                <span>◷</span> Prediction History
+
+            </a>
+
+        </nav>
+
+
+        <!-- ACCOUNT MENU -->
+
+        <p class="sidebar-label">ACCOUNT</p>
+
+        <nav class="sidebar-navigation">
+
+            <a href="#profile"
+               class="sidebar-link">
+
+                <span>♙</span> My Profile
+
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="sidebar-link logout-link">
+
+                <span>↪</span> Log Out
+
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR USER -->
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user-avatar">
+                {{ user.name[0]|upper }}
+            </div>
+
+            <div class="sidebar-user-info">
+
+                <strong>{{ user.name }}</strong>
+
+                <small>Customer Account</small>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="dashboard-topbar">
+
+            <div>
+
+                <p class="dashboard-breadcrumb">
+                    Workspace / Dashboard
+                </p>
+
+                <h2>Dashboard Overview</h2>
+
+            </div>
+
+
+            <div class="dashboard-top-user">
+
+                <div class="online-indicator"></div>
+
+                <span>{{ user.name }}</span>
+
+                <div class="top-avatar">
+                    {{ user.name[0]|upper }}
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="dashboard-welcome">
+
+            <div>
+
+                <p class="welcome-tag">
+                    CUSTOMER INTELLIGENCE PLATFORM
+                </p>
+
+                <h1>
+                    Welcome back, {{ user.name }}!
+                </h1>
+
+                <p>
+                    Understand customer behaviour, identify churn risks
+                    and make smarter retention decisions with AI.
+                </p>
+
+                <a href="{{ url_for('predict') }}"
+                   class="dashboard-primary-button">
+
+                    ✧ Start Churn Prediction
+
+                </a>
+
+            </div>
+
+
+            <div class="welcome-decoration">
+
+                <div class="welcome-glow"></div>
+
+                <span>AI</span>
+
+                <small>POWERED INSIGHTS</small>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATASET STATISTICS -->
+
+        <section class="dashboard-section" id="analytics">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Dataset Overview</h2>
+
+                    <p>
+                        Insights from the customer churn training dataset.
+                    </p>
+
+                </div>
+
+                <span class="dataset-badge">
+                    TELCO DATASET
+                </span>
+
+            </div>
+
+
+            <div class="dashboard-stats-grid">
+
+
+                <!-- TOTAL CUSTOMERS -->
+
+                <div class="dashboard-stat-card">
+
+                    <div class="stat-icon blue-icon">
+                        ♙
+                    </div>
+
+                    <p>Total Customers</p>
+
+                    <h2>7,043</h2>
+
+                    <small>
+                        Customers in training dataset
+                    </small>
+
+                </div>
+
+
+                <!-- CHURNED CUSTOMERS -->
+
+                <div class="dashboard-stat-card">
+
+                    <div class="stat-icon purple-icon">
+                        ↗
+                    </div>
+
+                    <p>Churned Customers</p>
+
+                    <h2>1,869</h2>
+
+                    <small>
+                        26.54% of dataset
+                    </small>
+
+                </div>
+
+
+                <!-- RETAINED CUSTOMERS -->
+
+                <div class="dashboard-stat-card">
+
+                    <div class="stat-icon green-icon">
+                        ✓
+                    </div>
+
+                    <p>Retained Customers</p>
+
+                    <h2>5,174</h2>
+
+                    <small>
+                        73.46% of dataset
+                    </small>
+
+                </div>
+
+
+                <!-- MODEL TYPE -->
+
+                <div class="dashboard-stat-card">
+
+                    <div class="stat-icon orange-icon">
+                        ◎
+                    </div>
+
+                    <p>Model Type</p>
+
+                    <h2>Decision Tree</h2>
+
+                    <small>
+                        Selected trained model
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <p class="dashboard-data-note">
+
+                These figures describe the original training dataset,
+                not live customer accounts or prediction activity.
+
+            </p>
+
+        </section>
+
+
+        <!-- PREDICTION SECTION -->
+
+        <section class="dashboard-section" id="prediction">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Customer Churn Prediction</h2>
+
+                    <p>
+                        Use machine learning to estimate customer churn risk.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="prediction-start-card">
+
+                <div class="prediction-start-icon">
+                    ✧
+                </div>
+
+
+                <div class="prediction-start-content">
+
+                    <h3>
+                        Ready to analyse a customer?
+                    </h3>
+
+                    <p>
+                        Enter customer details and let our trained
+                        machine learning model estimate the likelihood
+                        of customer churn.
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('predict') }}"
+                   class="dashboard-primary-button">
+
+                    Start Prediction →
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PREDICTION HISTORY -->
+
+        <section class="dashboard-section" id="history">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Recent Prediction Activity</h2>
+
+                    <p>
+                        Your previous customer analysis records.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if recent_predictions %}
+
+                <div class="prediction-history-list">
+
+                    {% for prediction in recent_predictions %}
+
+                        <div class="profile-info-card">
+
+                            <div class="profile-details">
+
+                                <h3>
+                                    {{ prediction.churn_result }}
+                                </h3>
+
+                                <p>
+                                    Churn Probability:
+                                    {{ prediction.churn_probability }}%
+                                </p>
+
+                                <p>
+                                    Risk:
+                                    {{ prediction.risk_level }}
+                                </p>
+
+                                <p>
+                                    {{ prediction.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-history-card">
+
+                    <div class="history-icon">
+                        ◷
+                    </div>
+
+                    <h3>No predictions yet</h3>
+
+                    <p>
+                        Your prediction history will appear here
+                        after you analyse your first customer.
+                    </p>
+
+                    <a href="{{ url_for('predict') }}"
+                       class="dashboard-primary-button"
+                       style="margin-top:18px;">
+
+                        Make Your First Prediction
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- PROFILE SECTION -->
+
+        <section class="dashboard-section" id="profile">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Account Information</h2>
+
+                    <p>
+                        Your registered account details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-info-card">
+
+                <div class="profile-avatar">
+                    {{ user.name[0]|upper }}
+                </div>
+
+
+                <div class="profile-details">
+
+                    <h3>{{ user.name }}</h3>
+
+                    <p>{{ user.email }}</p>
+
+                    <p>{{ user.phone }}</p>
+
+                </div>
+
+
+                <span class="account-status">
+                    Active Account
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <p>
+                © 2026 ChurnGuard AI. All rights reserved.
+            </p>
+
+            <p>
+                Intelligent Customer Retention Platform
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChurnGuard AI | Smart Customer Intelligence</title>
+
+    <meta name="description"
+          content="Predict customer churn using intelligent machine learning analytics.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">✦</span>
+            ChurnGuard<span class="brand-ai">AI</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="{{ url_for('login') }}" class="login-btn">
+                Log In
+            </a>
+
+            <a href="{{ url_for('signup') }}" class="signup-btn">
+                Get Started <span>→</span>
+            </a>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-glow glow-one"></div>
+    <div class="hero-glow glow-two"></div>
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <div class="announcement">
+                <span class="live-dot"></span>
+                AI POWERED CUSTOMER INTELLIGENCE
+            </div>
+
+            <h1>
+                Predict Churn.
+                <span class="gradient-text">
+                    Protect Growth.
+                </span>
+            </h1>
+
+            <p class="hero-description">
+                Understand your customers before they leave.
+                Use intelligent machine learning to identify
+                churn risks and make smarter business decisions.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('signup') }}"
+                   class="primary-btn">
+                    Start Predicting <span>→</span>
+                </a>
+
+                <a href="#how-it-works"
+                   class="secondary-btn">
+                    Explore Platform
+                </a>
+
+            </div>
+
+            <div class="hero-trust">
+                <div class="trust-icon">✓</div>
+                <p>Smart insights. Better decisions. Stronger retention.</p>
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD PREVIEW -->
+        <div class="hero-visual">
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-top">
+
+                    <div>
+                        <span class="small-label">ANALYTICS OVERVIEW</span>
+                        <h3>Customer Intelligence</h3>
+                    </div>
+
+                    <div class="dashboard-status">
+                        <span class="live-dot"></span>
+                        Live Preview
+                    </div>
+
+                </div>
+
+                <div class="metric-grid">
+
+                    <div class="metric-card">
+                        <span>Total Customers</span>
+                        <h2>7,043</h2>
+                        <small>Dataset overview</small>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Churn Rate</span>
+                        <h2 class="purple-text">26.54%</h2>
+                        <small>Historical dataset</small>
+                    </div>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <div class="chart-heading">
+                        <div>
+                            <span class="small-label">MODEL PERFORMANCE</span>
+                            <h3>Prediction Insights</h3>
+                        </div>
+
+                        <span class="chart-tag">ML Analytics</span>
+                    </div>
+
+                    <div class="chart-bars">
+                        <div class="bar-item">
+                            <div class="bar bar-one"></div>
+                            <span>Mon</span>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar bar-two"></div>
+                            <span>Tue</span>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar bar-three"></div>
+                            <span>Wed</span>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar bar-four"></div>
+                            <span>Thu</span>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar bar-five"></div>
+                            <span>Fri</span>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar bar-six"></div>
+                            <span>Sat</span>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar bar-seven"></div>
+                            <span>Sun</span>
+                        </div>
+                    </div>
+
+                    <p class="chart-note">
+                        Illustrative dashboard preview – not live analytics.
+                    </p>
+
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-icon">✦</div>
+
+                    <div>
+                        <strong>AI-Powered Insights</strong>
+                        <p>Turn customer data into smarter decisions.</p>
+                    </div>
+
+                    <span class="insight-arrow">↗</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+    <div class="stats-container">
+
+        <div class="stat-item">
+            <h2>7,043</h2>
+            <p>Dataset Customers</p>
+        </div>
+
+        <div class="stat-item">
+            <h2>30</h2>
+            <p>Encoded Features</p>
+        </div>
+
+        <div class="stat-item">
+            <h2>2</h2>
+            <p>ML Algorithms</p>
+        </div>
+
+        <div class="stat-item">
+            <h2>5</h2>
+            <p>Model Evaluation Metrics</p>
+        </div>
+
+    </div>
+    <p class="stats-disclaimer">
+        Figures describe the development dataset and current project implementation.
+    </p>
+</section>
+
+
+<!-- FEATURES -->
+<section class="features-section section-padding" id="features">
+
+    <div class="section-heading">
+
+        <span class="section-tag">POWERFUL FEATURES</span>
+
+        <h2>
+            Everything you need to
+            <span class="gradient-text">understand churn</span>
+        </h2>
+
+        <p>
+            Transform customer information into meaningful
+            insights with intelligent analytics.
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon blue-icon">✦</div>
+
+            <h3>AI-Powered Prediction</h3>
+
+            <p>
+                Use machine learning models to estimate
+                which customers may leave your business.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon purple-icon">◈</div>
+
+            <h3>Customer Analytics</h3>
+
+            <p>
+                Explore customer information, behaviour
+                and important business patterns.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon blue-icon">▥</div>
+
+            <h3>Smart Visualisation</h3>
+
+            <p>
+                Understand your data through clear graphs,
+                charts and feature importance.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon purple-icon">◎</div>
+
+            <h3>Risk Identification</h3>
+
+            <p>
+                Identify customers who may require
+                additional retention attention.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon blue-icon">◷</div>
+
+            <h3>Prediction History</h3>
+
+            <p>
+                Keep track of your previous predictions
+                through your personal account.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon purple-icon">⌘</div>
+
+            <h3>Secure Workspace</h3>
+
+            <p>
+                Access your personal dashboard through
+                a secure customer account.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="process-section section-padding" id="how-it-works">
+
+    <div class="section-heading">
+
+        <span class="section-tag">SIMPLE PROCESS</span>
+
+        <h2>
+            How <span class="gradient-text">ChurnGuard AI</span> works
+        </h2>
+
+        <p>
+            Get customer churn insights through three simple steps.
+        </p>
+
+    </div>
+
+
+    <div class="process-grid">
+
+        <div class="process-card">
+            <div class="process-number">01</div>
+            <h3>Enter Customer Data</h3>
+            <p>
+                Provide customer information such as
+                contract, tenure and monthly charges.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">02</div>
+            <h3>AI Analyses Information</h3>
+            <p>
+                Our trained Machine Learning model
+                processes the customer information.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">03</div>
+            <h3>Get Prediction Results</h3>
+            <p>
+                View the predicted churn category,
+                probability and relevant insights.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about-section section-padding" id="about">
+
+    <div class="about-content">
+
+        <span class="section-tag">ABOUT OUR PLATFORM</span>
+
+        <h2>
+            Making customer intelligence
+            <span class="gradient-text">smarter.</span>
+        </h2>
+
+        <p>
+            ChurnGuard AI is a machine learning based
+            customer churn prediction platform developed
+            to demonstrate how data analytics and predictive
+            modelling can help businesses understand
+            customer retention challenges.
+        </p>
+
+        <a href="{{ url_for('signup') }}" class="primary-btn">
+            Explore the Platform →
+        </a>
+
+    </div>
+
+    <div class="about-visual">
+        <div class="about-orb orb-one"></div>
+        <div class="about-orb orb-two"></div>
+
+        <div class="about-center">
+            <span>✦</span>
+            <h3>Intelligence</h3>
+            <p>Powered by Machine Learning</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section">
+
+    <div class="cta-box">
+
+        <span class="section-tag">START YOUR JOURNEY</span>
+
+        <h2>
+            Turn customer data into
+            <span class="gradient-text">smarter insights.</span>
+        </h2>
+
+        <p>
+            Create your account and explore intelligent
+            customer churn prediction.
+        </p>
+
+        <a href="{{ url_for('signup') }}" class="primary-btn">
+            Create Your Account →
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <a href="/" class="brand">
+                <span class="brand-icon">✦</span>
+                ChurnGuard<span class="brand-ai">AI</span>
+            </a>
+
+            <p>
+                Intelligent customer analytics.
+                Smarter business decisions.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+            <h4>Platform</h4>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>Account</h4>
+            <a href="{{ url_for('login') }}">Log In</a>
+            <a href="{{ url_for('signup') }}">Get Started</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© <span id="currentYear"></span> ChurnGuard AI. All rights reserved.</p>
+        <p>Built with Machine Learning & Python.</p>
+    </div>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

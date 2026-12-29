@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | ChurnGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-card">
+
+        <a href="/" class="auth-logo">
+            ✦ ChurnGuard <span>AI</span>
+        </a>
+
+        <h1>Verify Your Email</h1>
+
+        <p class="auth-subtitle">
+            We have sent a 6-digit verification code
+            to your registered email address.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('verify_otp') }}">
+
+            {{ form.hidden_tag() }}
+
+            <label>Enter 6-Digit OTP</label>
+
+            {{ form.otp(
+                class="auth-input",
+                placeholder="Enter your OTP",
+                maxlength="6",
+                inputmode="numeric",
+                autocomplete="one-time-code"
+            ) }}
+
+            {% for error in form.otp.errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+
+            {{ form.submit(
+                class="auth-button",
+                value="Verify OTP"
+            ) }}
+
+        </form>
+
+        <a href="{{ url_for('forgot_password') }}"
+           class="back-home">
+            Request a new OTP
+        </a>
+
+        <a href="/" class="back-home">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>

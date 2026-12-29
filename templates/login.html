@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | ChurnGuard AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+
+    <div class="auth-card login-card">
+        <a href="/" class="auth-logo">✦ ChurnGuard <span>AI</span></a>
+
+        <h1>Welcome back</h1>
+        <p class="auth-subtitle">Log in to access your dashboard.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            {{ form.hidden_tag() }}
+
+            <label>Email Address</label>
+            {{ form.email(class="auth-input", placeholder="Enter your email") }}
+            {% for error in form.email.errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+
+            <label>Password</label>
+            {{ form.password(class="auth-input", placeholder="Enter your password") }}
+            {% for error in form.password.errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+
+            <div class="forgot-link">
+                <a href="{{ url_for('forgot_password') }}"> Forgot Password? </a>
+            </div>
+
+            {{ form.submit(class="auth-button", value="Log In") }}
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="{{ url_for('signup') }}">Sign up</a>
+        </p>
+
+        <a href="/" class="back-home">← Back to Home</a>
+    </div>
+
+</body>
+</html>

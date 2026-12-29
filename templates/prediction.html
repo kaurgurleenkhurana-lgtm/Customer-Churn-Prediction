@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Churn Prediction | ChurnGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        .prediction-page {
+            background: #080b18;
+            color: #f5f6ff;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 30px 5%;
+            box-sizing: border-box;
+        }
+
+        .prediction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .prediction-logo {
+            color: white;
+            text-decoration: none;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .prediction-logo span {
+            color: #9871ff;
+        }
+
+        .back-dashboard {
+            color: #b5c1df;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .prediction-heading {
+            margin-bottom: 30px;
+        }
+
+        .prediction-heading small {
+            color: #a996ff;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .prediction-heading h1 {
+            font-size: clamp(26px, 4vw, 35px);
+            margin: 12px 0;
+        }
+
+        .prediction-heading p {
+            color: #8994b1;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .prediction-container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .prediction-form-card {
+            background: #111a31;
+            border: 1px solid #293654;
+            border-radius: 17px;
+            padding: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #293654;
+            margin-bottom: 22px;
+        }
+
+        .form-section-heading span {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            color: #a996ff;
+            background: rgba(152,96,255,0.15);
+        }
+
+        .form-section-heading h2 {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .form-section-heading p {
+            font-size: 11px;
+            color: #8994b1;
+            margin: 5px 0 0;
+        }
+
+        .prediction-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .prediction-field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .prediction-field label {
+            color: #c7d0e7;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .prediction-field input,
+        .prediction-field select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #354263;
+            border-radius: 8px;
+            background: #0b1226;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .prediction-field input:focus,
+        .prediction-field select:focus {
+            border-color: #8c72ff;
+            box-shadow: 0 0 0 3px rgba(140,114,255,0.12);
+        }
+
+        .prediction-field select option {
+            background: #111a31;
+            color: white;
+        }
+
+        .field-help {
+            color: #7f8baa;
+            font-size: 10px;
+        }
+
+        .prediction-submit {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(100deg,#4388ff,#9860ff);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .prediction-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .prediction-result {
+            margin-top: 30px;
+            padding: 28px;
+            border-radius: 15px;
+            background: #111a31;
+            border: 1px solid #34416b;
+        }
+
+        .prediction-result h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .result-status {
+            font-size: 25px;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .result-churn {
+            color: #ff8495;
+        }
+
+        .result-retained {
+            color: #40d99a;
+        }
+
+        .result-risk {
+            color: #a996ff;
+            font-weight: 700;
+        }
+
+        .probability-track {
+            width: 100%;
+            height: 10px;
+            background: #263351;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .probability-fill {
+            height: 100%;
+            background: linear-gradient(90deg,#4388ff,#9860ff);
+            border-radius: 20px;
+        }
+
+        .prediction-result p {
+            color: #a5afca;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .flash-message {
+            padding: 13px 16px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background: rgba(255,100,120,0.12);
+            border: 1px solid rgba(255,100,120,0.3);
+            color: #ff9aa8;
+            font-size: 13px;
+        }
+
+        .prediction-disclaimer {
+            color: #7885a3;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 650px) {
+            .prediction-page {
+                padding: 22px 15px;
+            }
+
+            .prediction-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .prediction-form-card {
+                padding: 20px 15px;
+            }
+
+            .prediction-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="prediction-page">
+
+<div class="prediction-container">
+
+    <!-- HEADER -->
+
+    <header class="prediction-header">
+
+        <a href="/" class="prediction-logo">
+            ✦ ChurnGuard <span>AI</span>
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- PAGE INTRODUCTION -->
+
+    <section class="prediction-heading">
+
+        <small>AI-POWERED CUSTOMER INTELLIGENCE</small>
+
+        <h1>Customer Churn Prediction</h1>
+
+        <p>
+            Enter customer information below to estimate the
+            likelihood of customer churn using our trained
+            machine learning model.
+        </p>
+
+    </section>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
+    <!-- PREDICTION FORM -->
+
+    <form method="POST"
+      action="{{ url_for('predict') }}"
+      class="prediction-form-card">
+
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+        <!-- SECTION 1 -->
+
+        <section class="form-section">
+
+            <div class="form-section-heading">
+                <span>01</span>
+
+                <div>
+                    <h2>Customer Information</h2>
+                    <p>Basic details about the customer.</p>
+                </div>
+            </div>
+
+            <div class="prediction-grid">
+
+                <div class="prediction-field">
+                    <label for="gender">Gender</label>
+
+                    <select name="gender" id="gender" required>
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="SeniorCitizen">Senior Citizen</label>
+
+                    <select name="SeniorCitizen" id="SeniorCitizen" required>
+                        <option value="">Select option</option>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="Partner">Has Partner?</label>
+
+                    <select name="Partner" id="Partner" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="Dependents">Has Dependents?</label>
+
+                    <select name="Dependents" id="Dependents" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="tenure">Tenure (Months)</label>
+
+                    <input type="number"
+                           name="tenure"
+                           id="tenure"
+                           min="0"
+                           max="72"
+                           placeholder="Example: 24"
+                           required>
+
+                    <small class="field-help">
+                        How long has the customer been with the company?
+                    </small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2 -->
+
+        <section class="form-section">
+
+            <div class="form-section-heading">
+                <span>02</span>
+
+                <div>
+                    <h2>Phone & Internet Services</h2>
+                    <p>Customer's subscribed services.</p>
+                </div>
+            </div>
+
+            <div class="prediction-grid">
+
+                <div class="prediction-field">
+                    <label for="PhoneService">Phone Service</label>
+
+                    <select name="PhoneService" id="PhoneService" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="MultipleLines">Multiple Lines</label>
+
+                    <select name="MultipleLines" id="MultipleLines" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="No phone service">No phone service</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="InternetService">Internet Service</label>
+
+                    <select name="InternetService" id="InternetService" required>
+                        <option value="">Select option</option>
+                        <option value="DSL">DSL</option>
+                        <option value="Fiber optic">Fiber optic</option>
+                        <option value="No">No Internet</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="OnlineSecurity">Online Security</label>
+
+                    <select name="OnlineSecurity" id="OnlineSecurity" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="No internet service">No internet service</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="OnlineBackup">Online Backup</label>
+
+                    <select name="OnlineBackup" id="OnlineBackup" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="No internet service">No internet service</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="DeviceProtection">Device Protection</label>
+
+                    <select name="DeviceProtection" id="DeviceProtection" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="No internet service">No internet service</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="TechSupport">Tech Support</label>
+
+                    <select name="TechSupport" id="TechSupport" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="No internet service">No internet service</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="StreamingTV">Streaming TV</label>
+
+                    <select name="StreamingTV" id="StreamingTV" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="No internet service">No internet service</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="StreamingMovies">Streaming Movies</label>
+
+                    <select name="StreamingMovies" id="StreamingMovies" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="No internet service">No internet service</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 3 -->
+
+        <section class="form-section">
+
+            <div class="form-section-heading">
+                <span>03</span>
+
+                <div>
+                    <h2>Contract & Billing Information</h2>
+                    <p>Payment method and customer charges.</p>
+                </div>
+            </div>
+
+            <div class="prediction-grid">
+
+                <div class="prediction-field">
+                    <label for="Contract">Contract Type</label>
+
+                    <select name="Contract" id="Contract" required>
+                        <option value="">Select contract</option>
+                        <option value="Month-to-month">Month-to-month</option>
+                        <option value="One year">One year</option>
+                        <option value="Two year">Two year</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="PaperlessBilling">Paperless Billing</label>
+
+                    <select name="PaperlessBilling" id="PaperlessBilling" required>
+                        <option value="">Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="PaymentMethod">Payment Method</label>
+
+                    <select name="PaymentMethod" id="PaymentMethod" required>
+                        <option value="">Select payment method</option>
+                        <option value="Electronic check">Electronic check</option>
+                        <option value="Mailed check">Mailed check</option>
+                        <option value="Bank transfer (automatic)">
+                            Bank transfer (automatic)
+                        </option>
+                        <option value="Credit card (automatic)">
+                            Credit card (automatic)
+                        </option>
+                    </select>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="MonthlyCharges">Monthly Charges (₹)</label>
+
+                    <input type="number"
+                           name="MonthlyCharges"
+                           id="MonthlyCharges"
+                           min="0"
+                           max="200"
+                           step="0.01"
+                           placeholder="Example: 75.50"
+                           required>
+                </div>
+
+                <div class="prediction-field">
+                    <label for="TotalCharges">Total Charges (₹)</label>
+
+                    <input type="number"
+                           name="TotalCharges"
+                           id="TotalCharges"
+                           min="0"
+                           max="10000"
+                           step="0.01"
+                           placeholder="Example: 1800.00"
+                           required>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUBMIT -->
+
+        <button type="submit" class="prediction-submit">
+            ✧ Analyse Customer & Predict Churn
+        </button>
+
+        <p class="prediction-disclaimer">
+            The prediction is generated by a machine learning model
+            trained on the Telco Customer Churn dataset. Results are
+            estimates and should not be treated as guaranteed outcomes.
+        </p>
+
+    </form>
+
+
+    <!-- RESULT SECTION -->
+
+    {% if result is defined %}
+
+    <section class="prediction-result" id="prediction-result">
+
+        <h2>Prediction Analysis Result</h2>
+
+        {% if result == "Churn" %}
+
+            <div class="result-status result-churn">
+                ⚠ Customer Likely to Churn
+            </div>
+
+            <p>
+                The model predicts that this customer belongs
+                to the churn class.
+            </p>
+
+        {% else %}
+
+            <div class="result-status result-retained">
+                ✓ Customer Likely to Stay
+            </div>
+
+            <p>
+                The model predicts that this customer belongs
+                to the non-churn class.
+            </p>
+
+        {% endif %}
+
+        <p>
+            Estimated Churn Probability:
+            <strong>{{ probability }}%</strong>
+        </p>
+
+        <div class="probability-track">
+            <div class="probability-fill"style="width: {{ probability }}%;"></div>
+           
+        </div>
+
+        <p>
+            Risk Category:
+            <span class="result-risk">{{ risk }} Risk</span>
+        </p>
+
+        <div class="report-actions">
+
+    <button type="button"
+            onclick="window.print()"
+            class="report-button print-button">
+        🖨 Print Report
+    </button>
+
+    <button type="button"
+            onclick="window.print()"
+            class="report-button pdf-button">
+        ↓ Save as PDF
+    </button>
+
+</div>
+
+        <p>
+            This probability is the model's estimated likelihood
+            of churn. The Low, Medium and High labels use the
+            application's configured probability bands.
+        </p>
+
+        <a href="{{ url_for('predict') }}"
+           class="prediction-submit"
+           style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:20px;">
+            Analyse Another Customer
+        </a>
+
+    </section>
+
+    {% endif %}
+
+
+    <footer style="text-align:center;color:#7885a3;font-size:11px;margin-top:40px;">
+        © 2026 ChurnGuard AI. All rights reserved.
+    </footer>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const resultSection = document.getElementById("prediction-result");
+
+        if (resultSection) {
+            resultSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+    });
+</script>
+
+</body>
+</html>
