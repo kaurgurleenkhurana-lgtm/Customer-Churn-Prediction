@@ -5,13 +5,10 @@ import secrets
 import hashlib
 import hmac
 import time
-import smtplib
+from datetime import datetime
 import joblib
 import pandas as pd
-
-from datetime import datetime
-from email.message import EmailMessage
-
+import requests
 from dotenv import load_dotenv
 
 from flask import (
@@ -65,32 +62,43 @@ load_dotenv()
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 
-app.config["SQLALCHEMY_DATABASE_URI"] = (
-    "sqlite:///" +
-    os.path.join(app.root_path, "database", "users.db")
-)
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+DATABASE_URL = os.environ.get("DATABASE_URL")
+
+if DATABASE_URL:
+    # Support PostgreSQL URLs supplied by hosting providers.
+    if DATABASE_URL.startswith("postgres://"):
+        DATABASE_URL = DATABASE_URL.replace(
+            "postgres://",
+            "postgresql://",
+            1
+        )
+
+    if DATABASE_URL.startswith("postgresql://"):
+        DATABASE_URL = DATABASE_URL.replace(
+            "postgresql://",
+            "postgresql+psycopg://",
+            1
+        )
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
+else:
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        "sqlite:///" +
+        os.path.join(app.root_path, "database", "users.db")
+    )
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-# Gmail SMTP settings
 
-app.config["MAIL_SERVER"] = os.environ.get(
-    "MAIL_SERVER", "smtp.gmail.com"
-)
 
-app.config["MAIL_PORT"] = int(
-    os.environ.get("MAIL_PORT", 587)
-)
-
-app.config["MAIL_USERNAME"] = os.environ["MAIL_USERNAME"]
-
-app.config["MAIL_PASSWORD"] = os.environ["MAIL_PASSWORD"]
-
-app.config["MAIL_DEFAULT_SENDER"] = os.environ[
-    "MAIL_DEFAULT_SENDER"
-]
+# Brevo transactional email settings.
+# Set MAIL_DEFAULT_SENDER to the sender address verified in Brevo.
+app.config["MAIL_DEFAULT_SENDER"] = os.environ.get(
+    "MAIL_DEFAULT_SENDER",
+    ""
+).strip()
 
 # Session security
 
@@ -402,52 +410,79 @@ class ResetPasswordForm(FlaskForm):
 # ==========================================
 
 def send_otp_email(receiver_email, otp):
+    """Send a password-reset OTP using Brevo's HTTPS API."""
 
-    message = EmailMessage()
+    api_key = os.environ.get("BREVO_API_KEY")
+    sender_email = app.config["MAIL_DEFAULT_SENDER"]
 
-    message["Subject"] = (
-        "ChurnGuard AI - Password Reset OTP"
-    )
-
-    message["From"] = (
-        app.config["MAIL_DEFAULT_SENDER"]
-    )
-
-    message["To"] = receiver_email
-
-    message.set_content(f"""
-Hello,
-
-Your ChurnGuard AI password reset OTP is:
-
-{otp}
-
-This OTP is valid for 5 minutes.
-
-Do not share this OTP with anyone.
-
-If you did not request a password reset,
-please ignore this email.
-
-Regards,
-ChurnGuard AI Team
-""")
-
-    with smtplib.SMTP(
-        app.config["MAIL_SERVER"],
-        app.config["MAIL_PORT"]
-    ) as server:
-
-        server.starttls()
-
-        server.login(
-            app.config["MAIL_USERNAME"],
-            app.config["MAIL_PASSWORD"]
+    if not api_key:
+        raise RuntimeError(
+            "BREVO_API_KEY is missing from the environment."
         )
 
-        server.send_message(message)
+    if not sender_email:
+        raise RuntimeError(
+            "MAIL_DEFAULT_SENDER is missing from the environment."
+        )
 
+    url = "https://api.brevo.com/v3/smtp/email"
 
+    headers = {
+        "accept": "application/json",
+        "api-key": api_key,
+        "content-type": "application/json"
+    }
+
+    payload = {
+        "sender": {
+            "name": "ChurnGuard AI",
+            "email": sender_email
+        },
+        "to": [
+            {
+                "email": receiver_email
+            }
+        ],
+        "subject": "ChurnGuard AI - Password Reset OTP",
+        "textContent": (
+            "Hello,\\n\\n"
+            "Your ChurnGuard AI password reset OTP is: "
+            f"{otp}\\n\\n"
+            "This OTP is valid for 5 minutes.\\n"
+            "Do not share this OTP with anyone.\\n\\n"
+            "If you did not request a password reset, "
+            "please ignore this email.\\n\\n"
+            "Regards,\\n"
+            "ChurnGuard AI Team"
+        )
+    }
+
+    try:
+        response = requests.post(
+            url,
+            headers=headers,
+            json=payload,
+            timeout=20
+        )
+    except requests.RequestException as error:
+        app.logger.exception("Could not connect to the Brevo email API.")
+        raise RuntimeError(
+            "Could not connect to the email service."
+        ) from error
+
+    if not response.ok:
+        # Do not log or expose the API key. Brevo's response body is
+        # included to help diagnose sender and permission errors.
+        app.logger.error(
+            "Brevo API returned HTTP %s: %s",
+            response.status_code,
+            response.text[:1000]
+        )
+        raise RuntimeError(
+            f"Brevo could not send the email (HTTP {response.status_code})."
+        )
+
+    app.logger.info("OTP email accepted by Brevo for delivery.")
 # ==========================================
 # 13. CREATE OTP HASH
 # ==========================================
@@ -1189,5 +1224,4 @@ with app.app_context():
 # ==========================================
 
 if __name__ == "__main__":
-
-    app.run(debug=True)
+    app.run(debug=False)
