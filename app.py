@@ -512,7 +512,9 @@ def home():
 
     return render_template("index.html")
 
-
+@app.route("/googlefac07fe031d811c0.html")
+def google_verification():
+    return app.send_static_file("googlefac07fe031d811c0.html")
 # ==========================================
 # 15. SIGNUP
 # ==========================================
